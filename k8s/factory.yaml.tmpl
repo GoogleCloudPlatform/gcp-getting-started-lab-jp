@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: factory
+  namespace: ${SYSTEM_NS}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: factory
+  namespace: ${SYSTEM_NS}
+spec:
+  replicas: 1   # sessions' bridges and the idle detector live in this process
+  selector: {matchLabels: {app: factory}}
+  template:
+    metadata: {labels: {app: factory}}
+    spec:
+      serviceAccountName: factory
+      containers:
+      - name: factory
+        image: ${FACTORY_IMAGE}
+        envFrom: [{configMapRef: {name: factory-config}}]
+        env:
+        - {name: ATESPACE, value: "${ATESPACE}"}
+        - {name: GATEWAY_HOST, value: "${GATEWAY_HOST}"}
+        - {name: GATEWAY_ADMIN_URL, value: "http://model-gateway.${SYSTEM_NS}.svc:9090"}
+        - {name: AUDIENCE, value: "${AUDIENCE}"}
+        - {name: IDLE_SECONDS, value: "${IDLE_SECONDS}"}
+        - {name: WORKERS, value: "${WORKERS}"}
+        - {name: CLAUDE_MODEL_LABEL, value: "${CLAUDE_MODEL_LABEL}"}
+        - {name: GEMINI_MODEL_LABEL, value: "${GEMINI_MODEL_LABEL}"}
+        - {name: ATE_API_TOKEN_FILE, value: /var/run/ate-api/token}
+        - {name: ATE_API_CA_FILE, value: /var/run/ate-api/ca.crt}
+        - {name: ROUTER_CA_FILE, value: /var/run/router-client/router-ca.pem}
+        - {name: ROUTER_CLIENT_BUNDLE, value: /var/run/router-client/credential-bundle.pem}
+        ports: [{name: http, containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}}
+        resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {memory: 512Mi}}
+        volumeMounts:
+        - {name: ate-api, mountPath: /var/run/ate-api, readOnly: true}
+        - {name: router-client, mountPath: /var/run/router-client, readOnly: true}
+      volumes:
+      - name: ate-api
+        projected:
+          sources:
+          - clusterTrustBundle:
+              signerName: servicedns.podcert.ate.dev/identity
+              labelSelector: {matchLabels: {podcert.ate.dev/canarying: live}}
+              path: ca.crt
+          - serviceAccountToken: {audience: api.ate-system.svc, path: token}
+      - name: router-client
+        projected:
+          sources:
+          - podCertificate:
+              signerName: podidentity.podcert.ate.dev/identity
+              keyType: ECDSAP256
+              credentialBundlePath: credential-bundle.pem
+          - clusterTrustBundle:
+              signerName: servicedns.podcert.ate.dev/identity
+              labelSelector: {matchLabels: {podcert.ate.dev/canarying: live}}
+              path: router-ca.pem
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: factory
+  namespace: ${SYSTEM_NS}
+spec:
+  selector: {app: factory}
+  ports: [{name: http, port: 8080, targetPort: 8080}]
+---
+# Nothing in the cluster or the VPC may open the console: it has no login. kubectl port-forward enters the pod's
+# own network namespace, so `make ui` still works.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: factory-ingress
+  namespace: ${SYSTEM_NS}
+spec:
+  podSelector: {matchLabels: {app: factory}}
+  policyTypes: [Ingress]
+  ingress: []

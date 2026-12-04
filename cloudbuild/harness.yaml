@@ -1,0 +1,28 @@
+# Builds and tests the harness image (Claude Code + Antigravity CLI + tmux + ptyd + org standard + sample repo).
+steps:
+- id: build
+  name: gcr.io/cloud-builders/docker
+  args:
+  - build
+  - -f
+  - harness/Dockerfile
+  - --build-arg
+  - AGY_ACCEPT_TERMS=${_AGY_ACCEPT_TERMS}
+  - -t
+  - ${_IMAGE}
+  - .
+- id: test
+  name: gcr.io/cloud-builders/docker
+  args:
+  - run
+  - --rm
+  - --entrypoint
+  - /usr/local/bin/test-image.sh
+  - ${_IMAGE}
+images:
+- ${_IMAGE}
+substitutions:
+  _IMAGE: unset
+  _AGY_ACCEPT_TERMS: 'no'
+options:
+  machineType: E2_HIGHCPU_8

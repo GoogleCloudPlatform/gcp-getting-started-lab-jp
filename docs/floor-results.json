@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-04T14:45:39+09:00",
+  "wallSeconds": 60,
+  "maxRunning": 10,
+  "sessions": 10,
+  "typed": 10,
+  "passed": 10,
+  "modelCalls": 54,
+  "perSession": [
+    {
+      "ID": "s-cc-hrozro",
+      "Title": "優先度",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 5
+    },
+    {
+      "ID": "s-cc-ftxjre",
+      "Title": "削除",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 6
+    },
+    {
+      "ID": "s-cc-3xow7z",
+      "Title": "JSON での保存と読み込み",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 5
+    },
+    {
+      "ID": "s-cc-3qitwe",
+      "Title": "完了済みの一括削除",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 5
+    },
+    {
+      "ID": "s-cc-wz2meg",
+      "Title": "期限",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 6
+    },
+    {
+      "ID": "s-cc-qvbfn7",
+      "Title": "完了と取り消し",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 5
+    },
+    {
+      "ID": "s-cc-pppby2",
+      "Title": "名前の変更",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 5
+    },
+    {
+      "ID": "s-cc-jeqmjp",
+      "Title": "件数の集計",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 5
+    },
+    {
+      "ID": "s-cc-iso7qw",
+      "Title": "検索",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 6
+    },
+    {
+      "ID": "s-cc-g5w3hx",
+      "Title": "重複タイトルの禁止",
+      "Harness": "claude-code",
+      "Passed": true,
+      "Calls": 6
+    }
+  ]
+}

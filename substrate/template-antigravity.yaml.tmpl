@@ -1,0 +1,13 @@
+# Antigravity CLI in Gemini API mode, pointed at the model gateway. GEMINI_API_KEY is a placeholder that
+# Substrate egress replaces with an actor JWT.
+metadata: {atespace: ${ATESPACE}, name: ${TEMPLATE_NAME}}
+workerSelector: {matchLabels: {workload: ${PREFIX}-harness}}
+containers:
+- name: harness
+  image: ${HARNESS_IMAGE}
+  env:
+  - {name: HARNESS_CMD, value: "agy --model ${GEMINI_MODEL}"}
+  - {name: GEMINI_API_KEY, value: placeholder-not-a-secret}
+  - {name: GOOGLE_GEMINI_BASE_URL, value: "http://${GATEWAY_HOST}"}
+resources: {limits: {cpuMillicores: 2000, memoryBytes: 2147483648}}
+snapshotConfig: {preferredFidelity: SNAPSHOT_FIDELITY_MEMORY}

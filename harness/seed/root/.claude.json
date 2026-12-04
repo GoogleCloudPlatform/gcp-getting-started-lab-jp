@@ -1,0 +1,8 @@
+{
+  "hasCompletedOnboarding": true,
+  "lastOnboardingVersion": "SET_AT_BUILD",
+  "theme": "dark",
+  "projects": {
+    "/workspace/todo-api": { "hasTrustDialogAccepted": true, "hasCompletedProjectOnboarding": true }
+  }
+}

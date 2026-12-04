@@ -1,0 +1,34 @@
+[
+  {
+    "Harness": "claude-code",
+    "Session": "s-cc-lna3v5",
+    "CreateToPromptMs": 2654,
+    "StartMs": 341,
+    "ResumeMs": 316,
+    "ResumeFromStorageMs": 1779,
+    "SnapshotCompressedMiB": 37.9918270111084,
+    "SnapshotMiB": 199.29693603515625,
+    "GoogleTokens": 0,
+    "JWTs": 0,
+    "PlaceholderHits": 133,
+    "CallsForSession": 11,
+    "Routed": 1,
+    "RulesLine": "● RULES: python3 -m pytest -q | 日本語（Japanese）"
+  },
+  {
+    "Harness": "antigravity",
+    "Session": "s-ag-w4z57z",
+    "CreateToPromptMs": 2655,
+    "StartMs": 434,
+    "ResumeMs": 286,
+    "ResumeFromStorageMs": 1626,
+    "SnapshotCompressedMiB": 21.422468185424805,
+    "SnapshotMiB": 185.7773895263672,
+    "GoogleTokens": 0,
+    "JWTs": 0,
+    "PlaceholderHits": 133,
+    "CallsForSession": 8,
+    "Routed": 1,
+    "RulesLine": "RULES: python3 -m pytest -q | 日本語"
+  }
+]

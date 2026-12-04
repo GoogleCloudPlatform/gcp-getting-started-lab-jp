@@ -1,0 +1,17 @@
+# Warm gVisor sandboxes shared by every session. Each running session occupies one worker; suspended sessions
+# need none (their snapshots are in Cloud Storage).
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: ${PREFIX}-harness
+  namespace: ${WORKERS_NS}
+  labels: {workload: ${PREFIX}-harness}
+spec:
+  replicas: ${WORKERS}
+  workerImage: ${WORKER_IMAGE}
+  sandboxClasses:
+  - name: gvisor
+  template:
+    resources:
+      limits: {cpu: "2", memory: 2560Mi}
+      requests: {cpu: 250m, memory: 2560Mi}

@@ -1,0 +1,10 @@
+config.env
+.kube/
+.state/
+bin/
+dist/
+node_modules/
+web/node_modules/
+*.log
+.superpowers/
+logs/

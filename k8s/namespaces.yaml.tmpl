@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${SYSTEM_NS}
+  labels:
+    ate.dev/api-access: "true"   # ate-system admits API clients only from labeled namespaces
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${WORKERS_NS}

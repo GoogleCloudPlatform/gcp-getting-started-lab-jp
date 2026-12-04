@@ -1,0 +1,68 @@
+# The only workload with Agent Platform access (Workload Identity → roles/aiplatform.user, granted in 10-gcp.sh).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: model-gateway
+  namespace: ${SYSTEM_NS}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-gateway
+  namespace: ${SYSTEM_NS}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: model-gateway}}
+  template:
+    metadata: {labels: {app: model-gateway}}
+    spec:
+      serviceAccountName: model-gateway
+      containers:
+      - name: gateway
+        image: ${GATEWAY_IMAGE}
+        env:
+        - {name: PROJECT_ID, value: "${PROJECT_ID}"}
+        - {name: AUDIENCE, value: "${AUDIENCE}"}
+        - {name: JWKS_URL, value: "https://idp.ate-system.svc/openid/v1/jwks"}
+        - {name: JWKS_CA_FILE, value: /var/run/ate-idp/ca.crt}
+        - {name: DEFAULT_CLAUDE, value: "${CLAUDE_MODEL}"}
+        - {name: DEFAULT_GEMINI, value: "${GEMINI_MODEL}"}
+        ports:
+        - {name: actors, containerPort: 8080}
+        - {name: admin, containerPort: 9090}
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}}
+        resources: {requests: {cpu: 100m, memory: 64Mi}, limits: {memory: 256Mi}}
+        volumeMounts: [{name: ate-idp, mountPath: /var/run/ate-idp, readOnly: true}]
+      volumes:
+      - name: ate-idp
+        projected:
+          sources:
+          - clusterTrustBundle:
+              signerName: servicedns.podcert.ate.dev/identity
+              labelSelector: {matchLabels: {podcert.ate.dev/canarying: live}}
+              path: ca.crt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-gateway
+  namespace: ${SYSTEM_NS}
+spec:
+  selector: {app: model-gateway}
+  ports:
+  - {name: actors, port: 80, targetPort: 8080}
+  - {name: admin, port: 9090, targetPort: 9090}
+---
+# Actors arrive on 8080 through the Substrate egress gateway; the call log on 9090 is for the factory only.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: model-gateway
+  namespace: ${SYSTEM_NS}
+spec:
+  podSelector: {matchLabels: {app: model-gateway}}
+  policyTypes: [Ingress]
+  ingress:
+  - ports: [{port: 8080}]
+  - from: [{podSelector: {matchLabels: {app: factory}}}]
+    ports: [{port: 9090}]

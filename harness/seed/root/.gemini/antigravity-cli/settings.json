@@ -1,0 +1,8 @@
+{
+  "modelProvider": "gemini",
+  "trustedWorkspaces": ["/workspace/todo-api"],
+  "altScreenMode": "always",
+  "permissions": {
+    "deny": ["write_file(.env)", "read_file(.env)", "command(curl)", "command(wget)"]
+  }
+}

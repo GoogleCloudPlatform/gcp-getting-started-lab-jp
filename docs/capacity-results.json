@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04T14:50:28+09:00",
+  "harness": "claude-code",
+  "phases": [
+    {
+      "name": "one at a time",
+      "wakes": 100,
+      "p50Ms": 286,
+      "p95Ms": 461,
+      "maxMs": 584,
+      "waitedCount": 0,
+      "errorCount": 0
+    },
+    {
+      "name": "bursts of 10",
+      "wakes": 10,
+      "p50Ms": 981,
+      "p95Ms": 4475,
+      "maxMs": 4475,
+      "waitedCount": 0,
+      "errorCount": 0
+    },
+    {
+      "name": "bursts of 20",
+      "wakes": 20,
+      "p50Ms": 2768,
+      "p95Ms": 7493,
+      "maxMs": 7609,
+      "waitedCount": 0,
+      "errorCount": 0
+    },
+    {
+      "name": "bursts of 30",
+      "wakes": 30,
+      "p50Ms": 3975,
+      "p95Ms": 9663,
+      "maxMs": 10994,
+      "waitedCount": 2,
+      "errorCount": 1
+    }
+  ],
+  "sessions": 100,
+  "sessionsPerWorker": 10,
+  "workers": 10
+}

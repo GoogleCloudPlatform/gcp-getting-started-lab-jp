@@ -1,0 +1,12 @@
+[
+  {"title": "完了と取り消し", "prompt": "todo.py の TodoStore に、TODO を完了済みにする done(item_id) と、未完了に戻す undo(item_id) を追加してください（存在しない ID は KeyError）。"},
+  {"title": "削除", "prompt": "todo.py の TodoStore に、TODO を削除する delete(item_id) を追加してください（存在しない ID は KeyError）。"},
+  {"title": "名前の変更", "prompt": "todo.py の TodoStore に、タイトルを変更する rename(item_id, title) を追加してください（空のタイトルは ValueError、存在しない ID は KeyError）。"},
+  {"title": "検索", "prompt": "todo.py の TodoStore に、タイトルにキーワードを含む TODO を追加順に返す search(keyword) を追加してください（大文字と小文字は区別しない）。"},
+  {"title": "件数の集計", "prompt": "todo.py の TodoStore に、全体・完了・未完了の件数を {\"all\": n, \"done\": n, \"open\": n} の dict で返す stats() を追加してください。"},
+  {"title": "完了済みの一括削除", "prompt": "todo.py の TodoStore に、完了済み（done が True）の TODO をまとめて削除し、削除した件数を返す clear_done() を追加してください。"},
+  {"title": "優先度", "prompt": "todo.py の TodoStore の TODO に優先度 priority（\"low\" / \"normal\" / \"high\"、デフォルトは \"normal\"）を追加し、list(priority=None) で優先度を指定して絞り込めるようにしてください（不正な値は ValueError）。"},
+  {"title": "期限", "prompt": "todo.py の TodoStore の TODO に期限 due（datetime.date、省略可）を追加し、未完了で期限が today より前の TODO を返す overdue(today) を追加してください。"},
+  {"title": "JSON での保存と読み込み", "prompt": "todo.py の TodoStore に、すべての TODO を JSON 文字列にする to_json() と、その文字列から TodoStore を復元するクラスメソッド from_json(text) を追加してください（次に振る ID も復元すること）。"},
+  {"title": "重複タイトルの禁止", "prompt": "todo.py の TodoStore の add を変更し、同じタイトル（前後の空白を除いて比較）の TODO がすでにあれば ValueError にしてください。"}
+]

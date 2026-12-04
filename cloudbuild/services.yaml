@@ -1,0 +1,29 @@
+# Builds factory and model-gateway, then smoke-tests both images.
+steps:
+- id: factory
+  name: gcr.io/cloud-builders/docker
+  args: [build, -f, Dockerfile.services, --target, factory, -t, '${_REPO}/factory:${_TAG}', .]
+- id: model-gateway
+  name: gcr.io/cloud-builders/docker
+  args: [build, -f, Dockerfile.services, --target, model-gateway, -t, '${_REPO}/model-gateway:${_TAG}', .]
+- id: smoke
+  name: gcr.io/cloud-builders/docker
+  entrypoint: bash
+  args:
+  - -c
+  - |
+    set -e
+    docker run -d --name factory-smoke ${_REPO}/factory:${_TAG}
+    sleep 3
+    docker run --rm --network container:factory-smoke curlimages/curl:8.11.1 -sf localhost:8080/ | grep -q '/assets/' || { echo "FAIL: web UI not embedded"; exit 1; }
+    docker run --rm --network container:factory-smoke curlimages/curl:8.11.1 -sf localhost:8080/api/config | grep -q harnesses || { echo "FAIL: factory API"; exit 1; }
+    docker run --rm ${_REPO}/model-gateway:${_TAG} 2>&1 | grep -q "PROJECT_ID is required" || { echo "FAIL: model-gateway"; exit 1; }
+    echo "SERVICES OK"
+images:
+- ${_REPO}/factory:${_TAG}
+- ${_REPO}/model-gateway:${_TAG}
+substitutions:
+  _REPO: unset
+  _TAG: dev
+options:
+  machineType: E2_HIGHCPU_8
